@@ -1,0 +1,87 @@
+{
+  "version": "0.1.0",
+  "total_score": 100,
+  "threshold": 60,
+  "threshold_result": {
+    "below": "建议 Pass",
+    "above_or_equal": "建议继续推进"
+  },
+  "dimensions": [
+    {
+      "id": "market",
+      "name": "市场",
+      "weight": 15,
+      "focus": [
+        "行业空间",
+        "行业增速",
+        "赛道景气度",
+        "政策顺风或逆风",
+        "竞争格局"
+      ]
+    },
+    {
+      "id": "team",
+      "name": "团队",
+      "weight": 15,
+      "focus": [
+        "创始人背景",
+        "核心高管稳定性",
+        "团队能力互补性",
+        "历史执行记录"
+      ]
+    },
+    {
+      "id": "barrier",
+      "name": "壁垒",
+      "weight": 20,
+      "focus": [
+        "技术壁垒",
+        "产品壁垒",
+        "渠道壁垒",
+        "数据壁垒",
+        "资质与资源壁垒"
+      ]
+    },
+    {
+      "id": "finance",
+      "name": "财务",
+      "weight": 20,
+      "focus": [
+        "收入质量",
+        "毛利与利润",
+        "现金流",
+        "偿债能力",
+        "异常波动"
+      ]
+    },
+    {
+      "id": "valuation",
+      "name": "估值",
+      "weight": 20,
+      "focus": [
+        "财务推导估值",
+        "可比公司估值",
+        "可比交易估值",
+        "估值与成长性匹配度"
+      ]
+    },
+    {
+      "id": "synergy",
+      "name": "落地或协同",
+      "weight": 10,
+      "focus": [
+        "投后资源协同",
+        "产业落地能力",
+        "客户导入可能性",
+        "战略匹配度"
+      ]
+    }
+  ],
+  "output_fields": [
+    "score",
+    "max_score",
+    "reason",
+    "evidence",
+    "risk_note"
+  ]
+}

@@ -1,0 +1,268 @@
+{
+  "version": "0.3.0",
+  "name": "项目初筛正式版评分规则",
+  "total_score": 100,
+  "decision_policy": {
+    "score_threshold": 60,
+    "below_threshold": "补件复评",
+    "reassessment_without_new_information": "Pass",
+    "at_or_above_threshold": "进入尽调报告流程"
+  },
+  "dimensions": [
+    {
+      "id": "market",
+      "name": "市场",
+      "weight": 15,
+      "items": [
+        {
+          "id": "market_size_penetration",
+          "name": "市场容量与渗透率",
+          "max_score": 5,
+          "criteria": [
+            "市场空间超过百亿且行业低渗透，5分",
+            "只满足其一，2-3分",
+            "市场空间有限且渗透率较高，0-1分"
+          ]
+        },
+        {
+          "id": "market_cycle",
+          "name": "市场增长周期",
+          "max_score": 5,
+          "criteria": [
+            "行业增长逻辑可持续5-10年以上，5分",
+            "有中期增长逻辑但持续性待验证，2-3分",
+            "增长窗口短或逻辑不清，0-1分"
+          ]
+        },
+        {
+          "id": "market_demand_strategy",
+          "name": "需求确定性与战略性",
+          "max_score": 5,
+          "criteria": [
+            "需求确定且受政策或国家战略驱动，4-5分",
+            "需求存在但验证不足，2-3分",
+            "需求弱或依赖远期假设，0-1分"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "team",
+      "name": "团队",
+      "weight": 15,
+      "items": [
+        {
+          "id": "team_background",
+          "name": "团队背景",
+          "max_score": 5,
+          "criteria": [
+            "具备世界级、国家级、龙头产业背景且有长期积累，5分",
+            "背景较强但匹配度一般，3-4分",
+            "背景普通或关联弱，1-2分",
+            "缺乏有效背书，0分"
+          ]
+        },
+        {
+          "id": "team_stability",
+          "name": "团队配置与稳定性",
+          "max_score": 4,
+          "criteria": [
+            "关键职能完整且团队稳定，4分",
+            "职能基本完整但有短板，2-3分",
+            "结构不完整或波动较大，0-1分"
+          ]
+        },
+        {
+          "id": "team_execution",
+          "name": "历史成功与兑现能力",
+          "max_score": 6,
+          "criteria": [
+            "有明确成功案例且连续兑现能力强，6分",
+            "有一定成功记录，3-4分",
+            "记录普通，1-2分",
+            "缺少可验证成果，0分"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "barrier",
+      "name": "壁垒",
+      "weight": 20,
+      "items": [
+        {
+          "id": "barrier_customer_validation",
+          "name": "客户验证与市场地位",
+          "max_score": 6,
+          "criteria": [
+            "无量产、无头部客户验证，0-1分",
+            "已量产但客户验证有限，2-3分",
+            "进入头部客户或行业排名靠前，4-5分",
+            "行业前列且头部客户持续验证2年以上，6分"
+          ]
+        },
+        {
+          "id": "barrier_technology",
+          "name": "技术壁垒",
+          "max_score": 6,
+          "criteria": [
+            "技术门槛弱，0-1分",
+            "有一定技术门槛，2-3分",
+            "技术积累深、替代难，4-5分",
+            "显著领先同行，6分"
+          ]
+        },
+        {
+          "id": "barrier_manufacturing",
+          "name": "制造/工艺/交付壁垒",
+          "max_score": 4,
+          "criteria": [
+            "工艺和交付尚不稳定，0-1分",
+            "具备初步制造交付能力，2分",
+            "良率、交付、质量体系稳定，3分",
+            "形成明显工艺护城河，4分"
+          ]
+        },
+        {
+          "id": "barrier_certification",
+          "name": "认证/资源/切换成本壁垒",
+          "max_score": 4,
+          "criteria": [
+            "准入门槛低、切换成本低，0-1分",
+            "存在一定认证或导入壁垒，2分",
+            "切换成本较高、准入门槛明确，3分",
+            "认证和资源壁垒很强，4分"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "finance",
+      "name": "财务",
+      "weight": 20,
+      "items": [
+        {
+          "id": "finance_revenue_growth",
+          "name": "三年收入增长率",
+          "max_score": 5,
+          "criteria": [
+            "三年复合增长率35%以上，5分",
+            "25%-35%，3分",
+            "低于25%或数据期不足，1分",
+            "数据缺失，0分"
+          ]
+        },
+        {
+          "id": "finance_gross_margin",
+          "name": "毛利率",
+          "max_score": 5,
+          "criteria": [
+            "30%以下，1分",
+            "30%-50%，3分",
+            "50%以上，5分"
+          ]
+        },
+        {
+          "id": "finance_net_margin",
+          "name": "净利率",
+          "max_score": 5,
+          "criteria": [
+            "亏损，0分",
+            "10%以下，1分",
+            "10%-20%，3分",
+            "20%以上，5分"
+          ]
+        },
+        {
+          "id": "finance_operating_cashflow",
+          "name": "经营现金流",
+          "max_score": 5,
+          "criteria": [
+            "持续流出，0-1分",
+            "已转正但稳定性一般，2-4分",
+            "连续2年转正且质量高，5分"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "valuation",
+      "name": "估值",
+      "weight": 20,
+      "items": [
+        {
+          "id": "valuation_pe",
+          "name": "PE",
+          "max_score": 10,
+          "criteria": [
+            "15-30倍，10分",
+            "30-60倍，5分",
+            "60倍以上或亏损，1分"
+          ]
+        },
+        {
+          "id": "valuation_ps",
+          "name": "PS",
+          "max_score": 5,
+          "criteria": [
+            "3以下，5分",
+            "3-6，2分",
+            "超出，1分"
+          ]
+        },
+        {
+          "id": "valuation_pb",
+          "name": "PB",
+          "max_score": 5,
+          "criteria": [
+            "3以下，5分",
+            "3-6，2分",
+            "超出，1分"
+          ]
+        }
+      ],
+      "notes": [
+        "综合判断顺序为 PE -> PS -> PB",
+        "盈利成熟项目重点参考PE",
+        "独角兽或高成长项目需提高PS解释权重",
+        "制造业、重资产、产线型项目必须纳入PB判断"
+      ]
+    },
+    {
+      "id": "fit",
+      "name": "匹配",
+      "weight": 10,
+      "items": [
+        {
+          "id": "fit_expansion",
+          "name": "落地/扩产需求匹配",
+          "max_score": 5,
+          "criteria": [
+            "存在明确落地或扩产需求，且与融资用途直接相关，4-5分",
+            "需求存在但路径一般，2-3分",
+            "需求不明确或与融资弱相关，0-1分"
+          ]
+        },
+        {
+          "id": "fit_synergy",
+          "name": "政府/已投项目协同",
+          "max_score": 5,
+          "criteria": [
+            "可形成政府、园区、产业链或已投项目协同，4-5分",
+            "存在一定协同可能，2-3分",
+            "协同弱或无法验证，0-1分"
+          ]
+        }
+      ]
+    }
+  ],
+  "adjustments": {
+    "bonus_items": [
+      "海外订单占比20%以上且毛利率高于国内，可加3-5分",
+      "具备现金分红或股份回购能力，可加3-5分"
+    ],
+    "penalty_items": [
+      "核心员工流失明显、团队不稳定、关键岗位依赖过高，可减5-10分"
+    ]
+  }
+}

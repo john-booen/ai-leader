@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+aiohttp
+python-multipart
+matplotlib
+numpy
+weasyprint
+python-dotenv

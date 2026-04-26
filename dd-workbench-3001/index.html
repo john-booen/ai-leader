@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>项目尽调档案台</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=IBM+Plex+Sans:wght@400;600&family=Newsreader:opsz,wght@6..72,500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="hero-kicker">Project Due Diligence Archive</p>
+          <h1>项目尽调档案台</h1>
+          <p class="hero-subtitle">
+            面向持续补充资料的项目推进场景，默认只展示当前最新结论、当前最新评分和当前最新报告。
+          </p>
+        </div>
+        <div class="hero-side">
+          <div class="hero-chip" id="projectMeta">项目：初始化中</div>
+          <div class="hero-chip hero-chip-strong" id="runStatus">状态：待分析</div>
+        </div>
+      </header>
+
+      <section class="workflow-strip">
+        <article class="stage-card" id="stageCollect">
+          <div class="stage-index">01</div>
+          <div>
+            <h2>数据采集</h2>
+            <p>项目资料持续上传，材料永久留存。</p>
+          </div>
+        </article>
+        <article class="stage-card" id="stageOrganize">
+          <div class="stage-index">02</div>
+          <div>
+            <h2>信息整理</h2>
+            <p>系统沉淀当前企业、行业、股权、诉讼、融资和财务快照。</p>
+          </div>
+        </article>
+        <article class="stage-card" id="stageScore">
+          <div class="stage-index">03</div>
+          <div>
+            <h2>评分评级</h2>
+            <p>基于最新资料重算评分，判断推进、补件复评或 Pass。</p>
+          </div>
+        </article>
+        <article class="stage-card" id="stageReport">
+          <div class="stage-index">04</div>
+          <div>
+            <h2>尽调报告</h2>
+            <p>当前报告始终是基于最新资料生成的最新结果。</p>
+          </div>
+        </article>
+      </section>
+
+      <main class="layout-grid">
+        <aside class="left-rail">
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <p class="panel-kicker">Project Status</p>
+                <h3>项目总览</h3>
+              </div>
+              <span id="currentStageBadge" class="badge">待建档</span>
+            </div>
+            <div id="overviewCards" class="overview-grid">
+              <p class="placeholder">初始化后，这里会显示当前项目状态、资料完整度、最新更新时间和当前建议。</p>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <p class="panel-kicker">Materials</p>
+                <h3>材料中心</h3>
+              </div>
+              <label class="btn btn-secondary" for="fileInput">上传材料</label>
+            </div>
+            <input id="fileInput" type="file" multiple hidden />
+            <div class="toolbar-row">
+              <div class="depth-switch">
+                <label for="reportDepthSelect">分析深度</label>
+                <select id="reportDepthSelect">
+                  <option value="standard">标准</option>
+                  <option value="deep" selected>完整</option>
+                  <option value="ic">投委</option>
+                </select>
+              </div>
+              <button id="startAnalyzeBtn" class="btn btn-primary">基于最新资料更新判断</button>
+            </div>
+            <p class="panel-note">你后续新增的资料直接继续上传，系统会在当前项目档案上累积，不需要切版本。</p>
+            <div id="materialSummary" class="material-summary">
+              <p class="placeholder">这里会显示资料完整度和材料分类情况。</p>
+            </div>
+            <div id="materialGroups" class="material-groups"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <p class="panel-kicker">Updates</p>
+                <h3>项目更新记录</h3>
+              </div>
+            </div>
+            <div id="updateLog" class="update-log">
+              <p class="placeholder">当前还没有更新记录。</p>
+            </div>
+          </section>
+        </aside>
+
+        <section class="main-rail">
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <p class="panel-kicker">Current Snapshot</p>
+                <h3>信息整理</h3>
+              </div>
+              <span id="snapshotUpdatedAt" class="badge">未更新</span>
+            </div>
+            <div id="organizedSummary" class="organized-grid">
+              <p class="placeholder">完成分析后，这里会显示当前系统整理出的项目信息快照。</p>
+            </div>
+          </section>
+
+          <section class="results-grid">
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">Current Score</p>
+                  <h3>当前评分与结论</h3>
+                </div>
+                <span id="scoreBadge" class="badge">未生成评分</span>
+              </div>
+              <div id="scoreSummary" class="score-summary">
+                <p class="placeholder">完成分析后，这里会显示当前总分、评级和处理建议。</p>
+              </div>
+              <div id="scoreDetails" class="score-details"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">Web Check</p>
+                  <h3>联网核验</h3>
+                </div>
+                <span id="webMetaBadge" class="badge">未执行检索</span>
+              </div>
+              <div id="webMetaSummary" class="web-summary">
+                <p class="placeholder">完成分析后，这里会显示联网来源、查询词和异常情况。</p>
+              </div>
+              <div id="webMetaSamples" class="web-samples"></div>
+            </section>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <p class="panel-kicker">Current Report</p>
+                <h3>当前尽调报告</h3>
+              </div>
+              <span id="previewTag" class="badge">未生成报告</span>
+            </div>
+            <article id="reportPreview" class="report-preview">
+              <p class="placeholder">当前报告会始终基于最新资料生成并覆盖展示。</p>
+            </article>
+          </section>
+        </section>
+      </main>
+
+      <section class="panel panel-editor">
+        <div class="panel-head">
+          <div>
+            <p class="panel-kicker">Reassessment</p>
+            <h3>补件与迭代</h3>
+          </div>
+        </div>
+        <p class="panel-note">有新资料就直接上传；若有评审意见、补件要求或报告修改意见，也可以在这里继续推进当前项目。</p>
+        <textarea id="feedbackInput" placeholder="例如：补充法务尽调；补充产线扩产计划；解释估值依据；更新客户验证情况。"></textarea>
+        <div class="action-row action-row-wide">
+          <button id="applyFeedbackBtn" class="btn btn-secondary">按意见继续更新当前判断</button>
+          <button id="exportScoreBtn" class="btn btn-secondary">导出当前评分 JSON</button>
+          <button id="completeBtn" class="btn btn-primary">生成并下载当前 DOCX</button>
+          <button id="resetProjectBtn" class="btn btn-danger">重置项目</button>
+        </div>
+      </section>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

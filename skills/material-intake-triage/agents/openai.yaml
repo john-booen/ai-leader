@@ -1,0 +1,7 @@
+interface:
+  display_name: "尽调材料归档"
+  short_description: "识别上传材料类型并更新项目最新档案状态"
+  default_prompt: "Use $material-intake-triage to classify uploaded due diligence materials and decide whether they should update the current project snapshot."
+
+policy:
+  allow_implicit_invocation: true

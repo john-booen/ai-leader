@@ -1,0 +1,86 @@
+{
+  "version": "0.2.0",
+  "total_score": 100,
+  "threshold": 60,
+  "below_threshold_action": "补件复评",
+  "reassessment_without_new_information_action": "Pass",
+  "dimensions": [
+    {
+      "id": "market",
+      "name": "市场",
+      "weight": 15,
+      "focus": [
+        "市场空间",
+        "行业增速",
+        "需求确定性",
+        "竞争格局",
+        "政策环境"
+      ]
+    },
+    {
+      "id": "team",
+      "name": "团队",
+      "weight": 15,
+      "focus": [
+        "创始人能力",
+        "核心团队稳定性",
+        "过往执行记录",
+        "团队匹配当前阶段的能力"
+      ]
+    },
+    {
+      "id": "barrier",
+      "name": "壁垒",
+      "weight": 20,
+      "focus": [
+        "技术壁垒",
+        "产品壁垒",
+        "客户壁垒",
+        "资源壁垒",
+        "供应链壁垒"
+      ]
+    },
+    {
+      "id": "finance",
+      "name": "财务",
+      "weight": 20,
+      "focus": [
+        "收入质量",
+        "利润质量",
+        "现金流",
+        "偿债压力",
+        "异常波动"
+      ]
+    },
+    {
+      "id": "valuation",
+      "name": "估值",
+      "weight": 20,
+      "focus": [
+        "财务推导估值",
+        "可比公司估值",
+        "可比交易估值",
+        "当前报价合理性"
+      ]
+    },
+    {
+      "id": "expansion_fit",
+      "name": "落地/扩产匹配度",
+      "weight": 10,
+      "focus": [
+        "是否存在明确落地需求",
+        "是否存在明确扩产需求",
+        "需求是否紧迫",
+        "资金与资源是否真正能支持需求落地",
+        "投资方是否具备协同能力"
+      ]
+    }
+  ],
+  "required_output_fields": [
+    "score",
+    "max_score",
+    "reason",
+    "evidence",
+    "risk_note"
+  ]
+}
