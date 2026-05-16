@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>项目尽调档案台</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="bg-canvas">
+      <div class="bg-orb bg-orb-1"></div>
+      <div class="bg-orb bg-orb-2"></div>
+      <div class="bg-orb bg-orb-3"></div>
+      <div class="bg-grid"></div>
+      <div class="analysis-glow analysis-glow-left"></div>
+      <div class="analysis-glow analysis-glow-right"></div>
+    </div>
+    <div class="page-shell">
+
+      <section class="hero-surface">
+        <header class="topbar">
+          <div class="brand-mark">
+            <span class="brand-dot"></span>
+            <span class="brand-text">Due Diligence Archive</span>
+          </div>
+          <button id="openApiSettingsBtn" class="btn btn-ghost" type="button">API 设置</button>
+        </header>
+
+        <header class="hero">
+          <div class="hero-ambient"></div>
+          <div class="hero-grain"></div>
+          <div class="hero-content">
+            <div class="hero-copy">
+              <p class="hero-kicker">Due Diligence OS</p>
+              <h1>项目尽调档案台</h1>
+              <p id="heroStatusHint" class="hero-status-hint">上传资料即可开始。</p>
+              <div class="hero-actions">
+                <label class="btn btn-primary hero-primary" for="fileInput">上传资料</label>
+                <button id="startAnalyzeBtn" class="btn btn-secondary hero-secondary">更新判断</button>
+              </div>
+            </div>
+            <div class="hero-right">
+              <div class="hero-stat">
+                <span class="hero-stat-label">当前项目</span>
+                <div class="hero-chip" id="projectMeta">等待上传项目资料</div>
+              </div>
+              <div class="hero-stat">
+                <span class="hero-stat-label">运行状态</span>
+                <div class="hero-chip" id="runStatus">状态：待分析</div>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <div class="workflow-strip">
+          <article class="stage-card" id="stageCollect">
+            <div class="stage-index">01</div>
+            <div>
+              <h2>数据采集</h2>
+              <p>归档新增资料。</p>
+            </div>
+          </article>
+          <article class="stage-card" id="stageOrganize">
+            <div class="stage-index">02</div>
+            <div>
+              <h2>信息整理</h2>
+              <p>沉淀关键信息。</p>
+            </div>
+          </article>
+          <article class="stage-card" id="stageScore">
+            <div class="stage-index">03</div>
+            <div>
+              <h2>评分评级</h2>
+              <p>生成当前结论。</p>
+            </div>
+          </article>
+          <article class="stage-card" id="stageReport">
+            <div class="stage-index">04</div>
+            <div>
+              <h2>尽调报告</h2>
+              <p>输出最新报告。</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <aside class="left-rail">
+        <section id="taskProgressBanner" class="panel progress-banner hidden">
+          <div class="panel-head">
+            <div>
+              <p class="panel-kicker">Live Progress</p>
+              <h3>当前任务进度</h3>
+            </div>
+            <span id="taskProgressBadge" class="badge">待机中</span>
+          </div>
+          <div id="taskProgressSteps" class="progress-steps"></div>
+          <div class="progress-topline">
+            <div id="taskProgressTitle" class="progress-title">当前没有进行中的任务。</div>
+            <div id="taskProgressPercent" class="progress-percent">0%</div>
+          </div>
+          <div class="progress-track">
+            <div id="taskProgressBar" class="progress-bar"></div>
+          </div>
+          <div id="taskProgressMeta" class="progress-meta">上传材料并点击「基于最新资料更新判断」后，这里会实时显示处理进度。</div>
+          <div id="taskProgressLogs" class="progress-logs"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="panel-kicker">Project Status</p>
+              <h3>项目总览</h3>
+            </div>
+            <span id="currentStageBadge" class="badge">待建档</span>
+          </div>
+          <div id="overviewCards" class="overview-grid">
+            <p class="placeholder">暂无项目状态。</p>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="panel-kicker">Materials</p>
+              <h3>材料中心</h3>
+            </div>
+          </div>
+          <input id="fileInput" type="file" multiple hidden />
+          <p class="panel-note">支持 PDF、Word、表格和图片。</p>
+          <div id="materialSummary" class="material-summary">
+            <p class="placeholder">暂无材料。</p>
+          </div>
+          <div id="materialGroups" class="material-groups"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="panel-kicker">Updates</p>
+              <h3>项目更新记录</h3>
+            </div>
+          </div>
+          <div id="updateLog" class="update-log">
+            <p class="placeholder">当前还没有更新记录。</p>
+          </div>
+        </section>
+      </aside>
+
+      <section class="main-rail">
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="panel-kicker">Current Snapshot</p>
+              <h3>信息整理</h3>
+            </div>
+            <span id="snapshotUpdatedAt" class="badge">未更新</span>
+          </div>
+          <div id="organizedSummary" class="organized-grid">
+            <p class="placeholder">暂无信息快照。</p>
+          </div>
+        </section>
+
+        <div class="results-grid">
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <p class="panel-kicker">Current Score</p>
+                <h3>当前评分与结论</h3>
+              </div>
+              <span id="scoreBadge" class="badge">未生成评分</span>
+            </div>
+            <div id="scoreSummary" class="score-summary">
+              <p class="placeholder">暂无评分。</p>
+            </div>
+            <div id="scoreDetails" class="score-details"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <p class="panel-kicker">Web Check</p>
+                <h3>联网核验</h3>
+              </div>
+              <span id="webMetaBadge" class="badge">未执行检索</span>
+            </div>
+            <div id="webMetaSummary" class="web-summary">
+              <p class="placeholder">暂无联网核验。</p>
+            </div>
+            <div id="webMetaSamples" class="web-samples"></div>
+          </section>
+        </div>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="panel-kicker">Current Report</p>
+              <h3>当前尽调报告</h3>
+            </div>
+            <span id="previewTag" class="badge">未生成报告</span>
+          </div>
+          <article id="reportPreview" class="report-preview">
+            <p class="placeholder">暂无报告。</p>
+          </article>
+        </section>
+      </section>
+
+      <section class="panel panel-editor">
+        <div class="panel-head">
+          <div>
+            <p class="panel-kicker">Reassessment</p>
+            <h3>补件与迭代</h3>
+          </div>
+        </div>
+        <p class="panel-note">输入补件要求或评审意见，继续更新当前项目。</p>
+        <textarea id="feedbackInput" placeholder="例如：补充法务尽调；解释估值依据；更新客户验证情况。"></textarea>
+        <div class="action-row action-row-wide">
+          <button id="applyFeedbackBtn" class="btn btn-secondary">按意见更新</button>
+          <button id="exportScoreBtn" class="btn btn-secondary">导出当前评分 JSON</button>
+          <button id="completeBtn" class="btn btn-primary">生成并下载当前 DOCX</button>
+          <button id="resetProjectBtn" class="btn btn-danger">重置项目</button>
+        </div>
+      </section>
+
+    </div>
+
+    <div id="apiSettingsModal" class="modal-shell hidden" aria-hidden="true">
+      <div class="modal-backdrop" data-close-api-settings="true"></div>
+      <section class="modal-card">
+        <div class="panel-head modal-head">
+          <div>
+            <p class="panel-kicker">API Settings</p>
+            <h3>接口与密钥设置</h3>
+          </div>
+          <button id="closeApiSettingsBtn" class="btn btn-secondary" type="button">关闭</button>
+        </div>
+        <p id="apiSettingsPath" class="panel-note">配置文件路径：加载中</p>
+        <div id="apiSettingsForm" class="settings-grid">
+          <p class="placeholder">正在加载接口配置...</p>
+        </div>
+        <div class="action-row action-row-wide">
+          <button id="saveApiSettingsBtn" class="btn btn-primary" type="button">保存 API 设置</button>
+        </div>
+      </section>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

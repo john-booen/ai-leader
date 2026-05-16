@@ -1,0 +1,74 @@
+{
+  "version": "0.3.0",
+  "name": "项目初筛正式版评分规则",
+  "total_score": 100,
+  "decision_policy": {
+    "score_threshold": 60,
+    "below_threshold": "补件复评",
+    "reassessment_without_new_information": "Pass",
+    "at_or_above_threshold": "进入尽调报告流程"
+  },
+  "dimensions": [
+    {
+      "id": "market",
+      "name": "市场",
+      "weight": 15,
+      "items": [
+        { "id": "market_size_penetration", "name": "市场容量与渗透率", "max_score": 5 },
+        { "id": "market_cycle", "name": "市场增长周期", "max_score": 5 },
+        { "id": "market_demand_strategy", "name": "需求确定性与战略性", "max_score": 5 }
+      ]
+    },
+    {
+      "id": "team",
+      "name": "团队",
+      "weight": 15,
+      "items": [
+        { "id": "team_background", "name": "团队背景", "max_score": 5 },
+        { "id": "team_stability", "name": "团队配置与稳定性", "max_score": 4 },
+        { "id": "team_execution", "name": "历史成功与兑现能力", "max_score": 6 }
+      ]
+    },
+    {
+      "id": "barrier",
+      "name": "壁垒",
+      "weight": 20,
+      "items": [
+        { "id": "barrier_customer_validation", "name": "客户验证与市场地位", "max_score": 6 },
+        { "id": "barrier_technology", "name": "技术壁垒", "max_score": 6 },
+        { "id": "barrier_manufacturing", "name": "制造/工艺/交付壁垒", "max_score": 4 },
+        { "id": "barrier_certification", "name": "认证/资源/切换成本壁垒", "max_score": 4 }
+      ]
+    },
+    {
+      "id": "finance",
+      "name": "财务",
+      "weight": 20,
+      "items": [
+        { "id": "finance_revenue_growth", "name": "三年收入增长率", "max_score": 5 },
+        { "id": "finance_gross_margin", "name": "毛利率", "max_score": 5 },
+        { "id": "finance_net_margin", "name": "净利率", "max_score": 5 },
+        { "id": "finance_operating_cashflow", "name": "经营现金流", "max_score": 5 }
+      ]
+    },
+    {
+      "id": "valuation",
+      "name": "估值",
+      "weight": 20,
+      "items": [
+        { "id": "valuation_pe", "name": "PE", "max_score": 10 },
+        { "id": "valuation_ps", "name": "PS", "max_score": 5 },
+        { "id": "valuation_pb", "name": "PB", "max_score": 5 }
+      ]
+    },
+    {
+      "id": "fit",
+      "name": "匹配",
+      "weight": 10,
+      "items": [
+        { "id": "fit_expansion", "name": "落地/扩产需求匹配", "max_score": 5 },
+        { "id": "fit_synergy", "name": "政府/已投项目协同", "max_score": 5 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+﻿backend/.env
+backend/node_modules/
+backend/storage/
+backend/*.log
+backend/tmp_*.log
+project_demo/
+.codebuddy/
+*.log
+Thumbs.db
+.DS_Store

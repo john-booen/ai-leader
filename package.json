@@ -1,0 +1,18 @@
+{
+  "name": "dd-workbench-3001",
+  "version": "1.0.0",
+  "description": "",
+  "main": "script.js",
+  "scripts": {
+    "start": "npm --prefix backend start",
+    "readiness": "npm --prefix backend run readiness",
+    "test": "npm --prefix backend run readiness"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "playwright": "^1.59.1"
+  }
+}

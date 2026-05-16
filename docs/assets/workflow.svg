@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="980" viewBox="0 0 1280 980" role="img" aria-label="尽调工作台流程图">
+  <defs>
+    <style>
+      .bg { fill: #f7f9fc; }
+      .title { font: 700 34px "Noto Sans SC", "Microsoft YaHei", sans-serif; fill: #172033; }
+      .sub { font: 500 16px "Noto Sans SC", "Microsoft YaHei", sans-serif; fill: #65748b; }
+      .box { fill: #ffffff; stroke: #cad5e3; stroke-width: 2; rx: 14; }
+      .box-agent { fill: #eef6ff; stroke: #7db3e8; }
+      .box-data { fill: #f4f7fb; stroke: #a8b6c8; }
+      .box-output { fill: #f2fbf6; stroke: #7fc99b; }
+      .box-decision { fill: #fff8eb; stroke: #e6b969; }
+      .text { font: 600 18px "Noto Sans SC", "Microsoft YaHei", sans-serif; fill: #1f2a3d; }
+      .small { font: 500 13px "Noto Sans SC", "Microsoft YaHei", sans-serif; fill: #69778c; }
+      .arrow { stroke: #738197; stroke-width: 2.4; fill: none; marker-end: url(#arrow); }
+      .dash { stroke-dasharray: 6 6; }
+    </style>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#738197"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="1280" height="980"/>
+  <text class="title" x="70" y="62">项目尽调多 Agent 工作台流程图</text>
+  <text class="sub" x="70" y="92">上传材料 -> 主体识别 -> 证据解析 -> 外部核验 -> 评分 -> 报告 -> DOCX 交付</text>
+
+  <rect class="box box-data" x="70" y="140" width="210" height="82"/>
+  <text class="text" x="100" y="174">用户上传资料</text>
+  <text class="small" x="100" y="198">PDF / Word / PPT / Excel / 图片</text>
+
+  <rect class="box box-data" x="350" y="140" width="210" height="82"/>
+  <text class="text" x="394" y="174">材料中心归档</text>
+  <text class="small" x="385" y="198">保存原始文件与项目记录</text>
+
+  <rect class="box box-agent" x="630" y="140" width="220" height="82"/>
+  <text class="text" x="670" y="174">collector-agent</text>
+  <text class="small" x="675" y="198">收集材料与当前快照</text>
+
+  <rect class="box box-agent" x="930" y="140" width="240" height="82"/>
+  <text class="text" x="970" y="174">identity-agent</text>
+  <text class="small" x="980" y="198">识别目标公司主体</text>
+
+  <path class="arrow" d="M280 181 H350"/>
+  <path class="arrow" d="M560 181 H630"/>
+  <path class="arrow" d="M850 181 H930"/>
+
+  <rect class="box box-agent" x="220" y="310" width="250" height="92"/>
+  <text class="text" x="270" y="345">evidence-agent</text>
+  <text class="small" x="260" y="371">解析正文、表格、关键证据</text>
+
+  <rect class="box box-agent" x="610" y="310" width="250" height="92"/>
+  <text class="text" x="676" y="345">intel-agent</text>
+  <text class="small" x="665" y="371">企查查与联网核验</text>
+
+  <path class="arrow" d="M1050 222 C1050 270 345 270 345 310"/>
+  <path class="arrow" d="M1050 222 C1050 270 735 270 735 310"/>
+
+  <rect class="box" x="500" y="480" width="250" height="104"/>
+  <text class="text" x="552" y="516">外部数据补充</text>
+  <text class="small" x="535" y="542">工商 / 股东 / 融资 / 风险</text>
+  <text class="small" x="558" y="563">新闻 / 行业 / 竞品</text>
+
+  <path class="arrow" d="M735 402 V480"/>
+
+  <rect class="box box-agent" x="220" y="660" width="250" height="92"/>
+  <text class="text" x="272" y="696">scoring-agent</text>
+  <text class="small" x="258" y="722">规则评分与风险判断</text>
+
+  <rect class="box box-agent" x="520" y="660" width="250" height="92"/>
+  <text class="text" x="572" y="696">report-agent</text>
+  <text class="small" x="562" y="722">生成尽调报告正文</text>
+
+  <rect class="box box-agent" x="820" y="660" width="250" height="92"/>
+  <text class="text" x="872" y="696">review-agent</text>
+  <text class="small" x="862" y="722">一致性审校与自检</text>
+
+  <path class="arrow" d="M345 402 V660"/>
+  <path class="arrow" d="M625 584 C625 620 345 620 345 660"/>
+  <path class="arrow" d="M470 706 H520"/>
+  <path class="arrow" d="M770 706 H820"/>
+
+  <rect class="box box-output" x="180" y="840" width="250" height="82"/>
+  <text class="text" x="234" y="874">前端展示</text>
+  <text class="small" x="222" y="898">总览 / 评分 / 报告 / 核验</text>
+
+  <rect class="box box-decision" x="515" y="830" width="230" height="102"/>
+  <text class="text" x="570" y="868">是否补件</text>
+  <text class="small" x="565" y="895">可按意见继续迭代</text>
+
+  <rect class="box box-output" x="840" y="840" width="250" height="82"/>
+  <text class="text" x="890" y="874">DOCX 报告</text>
+  <text class="small" x="890" y="898">封面 / 目录 / 证据汇总</text>
+
+  <path class="arrow" d="M945 752 C945 805 305 805 305 840"/>
+  <path class="arrow" d="M430 881 H515"/>
+  <path class="arrow" d="M745 881 H840"/>
+  <path class="arrow dash" d="M630 830 C630 785 1130 785 1130 222"/>
+  <text class="small" x="1010" y="810">补件迭代回流</text>
+</svg>

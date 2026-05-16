@@ -1,0 +1,125 @@
+{
+  "meta": {
+    "project_name": "ai-leader",
+    "description": "统一管理项目中用到的 API、解析服务和第三方密钥。",
+    "updated_at": "2026-05-16T01:58:36.311Z",
+    "note": "Example config. Fill API keys before production use."
+  },
+  "services": {
+    "workbench_backend": {
+      "label": "尽调工作台后端",
+      "purpose": "前端主界面调用的核心后端服务，负责上传、分析、评分、报告生成。",
+      "config": {
+        "port": 3002,
+        "strict_live_mode": false
+      }
+    },
+    "llm": {
+      "label": "大模型分析服务",
+      "purpose": "用于生成尽调报告、归纳结论、输出评分解释。",
+      "config": {
+        "provider": "minimax",
+        "model": "MiniMax-M2.7",
+        "base_url": "https://api.minimaxi.com/v1",
+        "openai_api_key": "",
+        "minimax_api_key": "",
+        "custom_api_key": ""
+      }
+    },
+    "ocr": {
+      "label": "图片 OCR 服务",
+      "purpose": "图片、扫描件识别文字。工作台后端通过自定义 OCR 接口访问。",
+      "config": {
+        "provider": "custom",
+        "api_url": "http://localhost:8010/api/ocr-json",
+        "api_key": ""
+      }
+    },
+    "asr": {
+      "label": "音视频转写服务",
+      "purpose": "音频和视频转写为文本，当前项目暂未启用。",
+      "config": {
+        "provider": "none",
+        "api_url": "",
+        "api_key": ""
+      }
+    },
+    "web_search": {
+      "label": "联网检索服务",
+      "purpose": "用于公司、行业和负面信息检索。",
+      "config": {
+        "provider": "tavily",
+        "api_url": "https://api.tavily.com/search",
+        "api_key": "",
+        "max_results": 12
+      }
+    },
+    "data_api": {
+      "label": "外部数据库服务",
+      "purpose": "工商、司法、专利、融资数据库等扩展接口。当前推荐使用企查查官方 CLI 方式接入。",
+      "config": {
+        "provider": "qcc_cli",
+        "api_url": "",
+        "api_key": ""
+      }
+    },
+    "qcc_agent": {
+      "label": "企查查 CLI 接入",
+      "purpose": "工作台后端直接调用 qcc-agent-cli，适合团队在不同电脑上复用同一套接入方式。",
+      "config": {
+        "enabled": true,
+        "access_mode": "cli",
+        "authorization": "",
+        "cli_bin": "",
+        "auto_init": true,
+        "command_registration": "company get_company_registration_info",
+        "command_shareholder": "company get_shareholder_info",
+        "command_judicial": "risk get_judicial_documents",
+        "command_funding": "operation get_financing_records",
+        "command_news": "operation get_news_sentiment"
+      }
+    },
+    "openclaw": {
+      "label": "OpenClaw 多Agent Runtime",
+      "purpose": "切换多Agent运行时。默认 local 使用内置编排器；remote 通过 Runtime API 执行。",
+      "config": {
+        "enabled": false,
+        "runtime_mode": "local",
+        "api_url": "",
+        "api_key": "",
+        "workflow_id": "due-diligence-default",
+        "timeout_ms": 180000
+      }
+    },
+    "pdf_helper": {
+      "label": "文档解析桥接服务",
+      "purpose": "工作台后端调用的 PDF/Office/图片解析增强服务地址。",
+      "config": {
+        "api_url": "http://localhost:8010",
+        "timeout_ms": 180000
+      }
+    },
+    "mineru_parser_service": {
+      "label": "MinerU 文档解析服务",
+      "purpose": "负责文档解析与腾讯云 OCR 代理，独立运行在 8010 端口。",
+      "config": {
+        "port": 8010,
+        "mineru_api_base": "https://mineru.net/api/v4",
+        "mineru_api_token": "",
+        "default_model_version": "vlm",
+        "poll_interval_seconds": 5,
+        "poll_max_attempts": 60,
+        "max_file_size_mb": 200
+      }
+    },
+    "tencent_ocr": {
+      "label": "腾讯云 OCR",
+      "purpose": "MinerU 解析服务内部调用，用于图片 OCR。",
+      "config": {
+        "secret_id": "",
+        "secret_key": "",
+        "region": "ap-beijing"
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "project": {
+    "id": "proj_xxx",
+    "name": "示例尽调项目",
+    "company_name": "示例科技有限公司"
+  },
+  "files": [
+    {
+      "id": "file_xxx",
+      "file_name": "商业计划书.pdf",
+      "ext": ".pdf",
+      "material_category": "company"
+    }
+  ],
+  "feedback": "",
+  "report_depth": "deep",
+  "run_mode": "live",
+  "workflow_id": "due-diligence-default"
+}
